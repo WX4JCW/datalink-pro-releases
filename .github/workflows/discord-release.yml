@@ -1,0 +1,31 @@
+name: Announce release on Discord
+
+# Posts the GitHub release notes to the Datalink Pro Discord
+# (#beta-releases channel) when a release is published.
+#
+# Trigger: `release: published` — fires when you click "Publish release"
+# in the GitHub UI (or `gh release create` without --draft). Drafts do
+# not fire, so you can review the release body before it goes out.
+#
+# Requires repository secret: DISCORD_WEBHOOK
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  announce:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Post release to Discord
+        uses: SethCohen/github-releases-to-discord@v1
+        with:
+          webhook_url: ${{ secrets.DISCORD_WEBHOOK }}
+          color: "2061822"
+          username: "Datalink Pro Releases"
+          footer_title: "Datalink Pro · ACMS Digital Systems"
+          footer_timestamp: true
+          max_description: "3500"
