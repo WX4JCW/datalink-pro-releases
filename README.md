@@ -17,3 +17,5 @@ This repository hosts release assets and changelogs only. The Datalink Pro sourc
 ## Support
 
 For issues, feature requests, or support, join the Datalink Pro Discord server.
+
+<!-- release anchor 2026-08-15 -->
